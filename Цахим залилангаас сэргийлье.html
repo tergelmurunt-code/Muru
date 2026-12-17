@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+<meta charset="utf-8">
+<title>Цахим залилангаас сэргийлье</title>
+<meta name="claude:search" content="Монгол хэл дээрх, хөгжлийн бэрхшээлтэй иргэдэд хүртээмжтэй нэг хуудастай сайт. Цахим залилангаас сэргийлэх 3 алхам, шалгах жагсаалт, 3 асуулттай тест агуулна. Өндөр контраст горим, үсэг томруулах, дуугаар унших боломжтой.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{
+  --bg:#f6f8fb;--surface:#ffffff;--text:#16202e;--muted:#3d4b5f;--primary:#0b4f8a;--on-primary:#ffffff;
+  --accent:#b3261e;--ok:#0a6b2e;--ok-bg:#e3f4e8;--bad:#a4161a;--bad-bg:#fde8e8;--border:#9aa8ba;--focus:#ff9f00;
+  --fs:18px;
+  box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){--bg:#0f1722;--surface:#18222f;--text:#eef3f9;--muted:#c3cedc;--primary:#7ab8f0;--on-primary:#06192b;--accent:#ff8a80;--ok:#7ee0a0;--ok-bg:#12331f;--bad:#ff9a9a;--bad-bg:#3a1618;--border:#5d6f86}
+}
+:root[data-theme="dark"]{--bg:#0f1722;--surface:#18222f;--text:#eef3f9;--muted:#c3cedc;--primary:#7ab8f0;--on-primary:#06192b;--accent:#ff8a80;--ok:#7ee0a0;--ok-bg:#12331f;--bad:#ff9a9a;--bad-bg:#3a1618;--border:#5d6f86}
+html{scroll-padding-top:env(safe-area-inset-top,0px);font-size:var(--fs)}
+body.hc{--bg:#000;--surface:#000;--text:#fff;--muted:#fff;--primary:#ffff00;--on-primary:#000;--accent:#ffff00;--ok:#00ff66;--ok-bg:#000;--bad:#ff6b6b;--bad-bg:#000;--border:#fff}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Arial,system-ui,sans-serif;line-height:1.7}
+body.hc *{box-shadow:none!important}
+body.hc .card,body.hc .tools,body.hc .quiz,body.hc .opt{border-color:#fff}
+.skip{position:absolute;left:-999px;top:0;background:var(--primary);color:var(--on-primary);padding:.8rem 1.2rem;z-index:100;font-weight:bold}
+.skip:focus{left:0}
+:focus-visible{outline:4px solid var(--focus);outline-offset:3px}
+body.hc :focus-visible{outline-color:#00ffff}
+.wrap{max-width:960px;margin:0 auto;padding:0 1rem}
+.tools{background:var(--surface);border-bottom:3px solid var(--border);padding:.8rem 0}
+.tools .wrap{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center}
+.tools strong{margin-right:.4rem}
+button,.btn{font:inherit;font-weight:bold;min-height:52px;min-width:52px;padding:.6rem 1.1rem;border-radius:10px;border:3px solid var(--primary);background:var(--surface);color:var(--text);cursor:pointer}
+button:hover{background:var(--primary);color:var(--on-primary)}
+button[aria-pressed="true"]{background:var(--primary);color:var(--on-primary)}
+header.site{padding:2.2rem 0 .5rem}
+h1{font-size:2.1rem;line-height:1.25;margin:0 0 .5rem}
+.hero{padding:1.5rem 0 2rem}
+.hero h2{font-size:2.6rem;line-height:1.2;margin:0 0 1rem;color:var(--accent)}
+.hero p{max-width:62ch;font-size:1.1rem;margin:0 0 1rem}
+section{padding:1.5rem 0}
+h2.sec{font-size:1.7rem;margin:0 0 1rem}
+.cards{display:grid;gap:1.2rem;grid-template-columns:repeat(auto-fit,minmax(250px,1fr))}
+.card{background:var(--surface);border:3px solid var(--border);border-left:10px solid var(--primary);border-radius:12px;padding:1.2rem}
+.card h3{margin:0 0 .5rem;font-size:1.25rem}
+.card p{margin:0 0 .8rem}
+.checklist{list-style:none;padding:0;margin:0;display:grid;gap:.7rem}
+.checklist li{background:var(--surface);border:3px solid var(--border);border-radius:10px;padding:.8rem 1rem;display:flex;gap:.8rem;align-items:center}
+.checklist input{width:28px;height:28px;flex:none;accent-color:var(--primary)}
+.checklist label{flex:1;cursor:pointer}
+.quiz{background:var(--surface);border:3px solid var(--border);border-radius:12px;padding:1.2rem}
+.q{border:0;padding:0;margin:0 0 1.6rem}
+.q legend{font-weight:bold;font-size:1.15rem;margin-bottom:.8rem;padding:0}
+.opt{display:block;width:100%;text-align:left;margin:.5rem 0;border-color:var(--border)}
+.opt.right{background:var(--ok-bg);color:var(--ok);border-color:var(--ok)}
+.opt.wrong{background:var(--bad-bg);color:var(--bad);border-color:var(--bad)}
+.fb{margin:.4rem 0 0;font-weight:bold}
+.fb.good{color:var(--ok)}.fb.no{color:var(--bad)}
+.score{font-size:1.3rem;font-weight:bold;margin-top:1rem}
+footer{border-top:3px solid var(--border);margin-top:2rem;padding:1.5rem 0 2.5rem}
+a{color:var(--primary);font-weight:bold}
+.tts{font-size:.9rem;min-height:48px}
+@media (max-width:600px){h1{font-size:1.6rem}.hero h2{font-size:2rem}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Үндсэн агуулга руу алгасах</a>
+
+<div class="tools" role="region" aria-label="Хүртээмжийн удирдлага">
+  <div class="wrap">
+    <strong>Хүртээмж:</strong>
+    <button id="hc" type="button" aria-pressed="false" aria-label="Хар цагаан өндөр контраст горим асаах эсвэл унтраах">Хар/Цагаан горим</button>
+    <button id="inc" type="button" aria-label="Үсгийг томруулах">A+</button>
+    <button id="dec" type="button" aria-label="Үсгийг багасгах">A-</button>
+    <button id="rst" type="button" aria-label="Үсгийн анхны хэмжээ">Анхны хэмжээ</button>
+  </div>
+</div>
+
+<header class="site" role="banner">
+  <div class="wrap"><h1>Цахим залилангаас сэргийлье</h1></div>
+</header>
+
+<nav class="wrap" aria-label="Хуудасны цэс">
+  <a href="#steps">3 алхам</a> &nbsp; <a href="#check">Шалгах жагсаалт</a> &nbsp; <a href="#quiz">Өөрийгөө шалгах</a>
+</nav>
+
+<main id="main" class="wrap" tabindex="-1">
+  <section class="hero" aria-labelledby="hero-t">
+    <h2 id="hero-t">Сэжиглэ, шалга, бүү яар!</h2>
+    <p id="hero-p">Ганцхан буруу даралтаар таны фэйсбүүк, хувийн мэдээлэл болон банкны нууц үг алдагдах эрсдэлтэй. Цахим орчинд өөрийгөө болон ойр дотны хүмүүсээ хамгаалах энгийн дүрмүүдтэй танилцаарай.</p>
+    <button class="tts" type="button" data-read="hero-p" aria-label="Танилцуулгыг дуугаар унших">🔊 Дуугаар унших</button>
+  </section>
+
+  <section id="steps" aria-labelledby="steps-t">
+    <h2 class="sec" id="steps-t">Гол 3 алхам</h2>
+    <div class="cards">
+      <article class="card">
+        <h3 id="s1t">Алхам 1: Линкийн хаягийг сайн шалга</h3>
+        <p id="s1">Хуурамч хаяг нь илүү үсэгтэй, хачин төгсгөлтэй, ойлгомжгүй байдаг. Албан ёсны хаяг нь энгийн бөгөөд ойлгомжтой байдаг.</p>
+        <button class="tts" type="button" data-read="s1t,s1" aria-label="Алхам 1-ийг дуугаар унших">🔊 Унших</button>
+      </article>
+      <article class="card">
+        <h3 id="s2t">Алхам 2: Яаруулсан үгэнд бүү итгэ</h3>
+        <p id="s2">Албан ёсны байгууллага хэзээ ч чатаар яаруулж нууц үг эсвэл нэг удаагийн код (OTP) асуудаггүй. "Яг одоо дар", "Данс хаагдах гэж байна" гэсэн мессежээс болгоомжил.</p>
+        <button class="tts" type="button" data-read="s2t,s2" aria-label="Алхам 2-ыг дуугаар унших">🔊 Унших</button>
+      </article>
+      <article class="card">
+        <h3 id="s3t">Алхам 3: Эргэлзвэл устгаад лавла</h3>
+        <p id="s3">Гэнэтийн бэлэг, хямдрал, сугалаа, хонжвор гэсэн линк дээр бүү дар. Сэжигтэй санагдвал тухайн хүн рүүгээ утсаар залгаж баталгаажуул.</p>
+        <button class="tts" type="button" data-read="s3t,s3" aria-label="Алхам 3-ыг дуугаар унших">🔊 Унших</button>
+      </article>
+    </div>
+  </section>
+
+  <section id="check" aria-labelledby="check-t">
+    <h2 class="sec" id="check-t">Анхаарах зүйлсийн жагсаалт</h2>
+    <ul class="checklist">
+      <li><input type="checkbox" id="c1"><label for="c1">Танихгүй линк нээхгүй байх</label></li>
+      <li><input type="checkbox" id="c2"><label for="c2">OTP код болон банкны нууц үгээ бусдад өгөхгүй байх</label></li>
+      <li><input type="checkbox" id="c3"><label for="c3">Албан ёсны эх сурвалжаас мэдээлэл авах</label></li>
+      <li><input type="checkbox" id="c4"><label for="c4">Сэжигтэй дуудлага, мессежид болгоомжтой хандах</label></li>
+    </ul>
+  </section>
+
+  <section id="quiz" aria-labelledby="quiz-t">
+    <h2 class="sec" id="quiz-t">Өөрийгөө шалгах бяцхан тест</h2>
+    <div class="quiz" id="quizbox"></div>
+    <p class="score" id="score" role="status" aria-live="polite"></p>
+    <button id="qreset" type="button">Тестийг дахин эхлүүлэх</button>
+  </section>
+</main>
+
+<footer role="contentinfo">
+  <div class="wrap">
+    <p>Цахим орчинд сонор сэрэмжтэй байцгаая. Эх сурвалж: Мэдээлэл технологийн багш Г.Отгончулууны зөвлөмж ба Чингэлтэй дүүргийн ГХУСАЗСЗ.</p>
+    <p><a href="http://www.youtube.com/watch?v=gVdHax3zUXs" target="_blank" rel="noopener noreferrer">Эх видеог YouTube дээр үзэх (шинэ цонхонд нээгдэнэ)</a></p>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var body=document.body, root=document.documentElement;
+  var size=18, MIN=14, MAX=30;
+  function get(k){try{return localStorage.getItem(k)}catch(e){return null}}
+  function set(k,v){try{localStorage.setItem(k,v)}catch(e){}}
+
+  // High contrast
+  var hc=document.getElementById('hc');
+  function setHC(on){body.classList.toggle('hc',on);hc.setAttribute('aria-pressed',on?'true':'false');set('hc',on?'1':'0')}
+  setHC(get('hc')==='1');
+  hc.addEventListener('click',function(){setHC(!body.classList.contains('hc'))});
+
+  // Font size
+  var saved=parseInt(get('fs'),10); if(saved>=MIN&&saved<=MAX)size=saved;
+  function apply(){root.style.setProperty('--fs',size+'px');set('fs',String(size))}
+  apply();
+  document.getElementById('inc').onclick=function(){if(size<MAX){size+=2;apply()}};
+  document.getElementById('dec').onclick=function(){if(size>MIN){size-=2;apply()}};
+  document.getElementById('rst').onclick=function(){size=18;apply()};
+
+  // Text to speech
+  var synth=window.speechSynthesis;
+  document.querySelectorAll('.tts').forEach(function(b){
+    if(!synth){b.hidden=true;return}
+    b.addEventListener('click',function(){
+      synth.cancel();
+      var txt=b.getAttribute('data-read').split(',').map(function(id){return document.getElementById(id).textContent}).join('. ');
+      var u=new SpeechSynthesisUtterance(txt);
+      var vs=synth.getVoices();
+      var v=vs.filter(function(x){return /^mn/i.test(x.lang)})[0]||vs.filter(function(x){return /^ru/i.test(x.lang)})[0];
+      if(v){u.voice=v;u.lang=v.lang}else{u.lang='mn-MN'}
+      synth.speak(u);
+    });
+  });
+
+  // Quiz
+  var Q=[
+    {q:'1. Таны банкны данс хаагдах гэж байна, яг одоо линк дээр дар гэсэн мессеж ирлээ. Юу хийх вэ?',
+     o:['Яаралтай линк дээр дарж нэвтэрнэ','Мессежийг устгаж, банкныхаа албан ёсны дугаарт залгаж лавлана','Найздаа линкийг дамжуулна'],a:1,
+     e:'Албан ёсны байгууллага чатаар яаруулдаггүй. Банкныхаа албан ёсны сувгаар лавлах нь зөв.'},
+    {q:'2. Банкны ажилтан гэж танилцуулсан хүн утсаар нэг удаагийн код (OTP) асуулаа. Юу хийх вэ?',
+     o:['Кодыг хэлнэ','Кодыг хэзээ ч хэлэхгүй, дуудлагыг таслана','Зөвхөн эхний 3 цифрийг хэлнэ'],a:1,
+     e:'OTP кодыг хэнд ч хэлж болохгүй. Банкны ажилтан хэзээ ч асуухгүй.'},
+    {q:'3. "Та сугалаанд хожлоо!" гэсэн, ойлгомжгүй төгсгөлтэй линк ирлээ. Юу хийх вэ?',
+     o:['Хонжвороо авахаар линкийг нээнэ','Линкийг нээхгүй, устгана','Хувийн мэдээллээ бөглөнө'],a:1,
+     e:'Гэнэтийн бэлэг, сугалааны линк нь залилангийн түгээмэл арга.'}
+  ];
+  var box=document.getElementById('quizbox'), score=document.getElementById('score'), done, correct;
+  function build(){
+    box.innerHTML='';done=0;correct=0;score.textContent='';
+    Q.forEach(function(item,i){
+      var fs=document.createElement('fieldset');fs.className='q';
+      var lg=document.createElement('legend');lg.textContent=item.q;fs.appendChild(lg);
+      var fb=document.createElement('p');fb.className='fb';fb.setAttribute('role','status');fb.setAttribute('aria-live','polite');
+      item.o.forEach(function(t,j){
+        var b=document.createElement('button');b.type='button';b.className='opt';b.textContent=t;
+        b.addEventListener('click',function(){
+          if(fs.dataset.done)return;fs.dataset.done='1';done++;
+          var btns=fs.querySelectorAll('.opt');
+          btns.forEach(function(x){x.disabled=true});
+          btns[item.a].classList.add('right');
+          btns[item.a].textContent='✔ Зөв: '+item.o[item.a];
+          if(j===item.a){correct++;fb.className='fb good';fb.textContent='Зөв хариулсан байна. '+item.e}
+          else{b.classList.add('wrong');b.textContent='✘ Буруу: '+t;fb.className='fb no';fb.textContent='Буруу хариулт. '+item.e}
+          if(done===Q.length){score.textContent='Таны дүн: '+Q.length+'-с '+correct+' зөв. '+(correct===Q.length?'Маш сайн байна!':'Дээрх 3 алхмыг дахин уншаад оролдоно уу.')}
+        });
+        fs.appendChild(b);
+      });
+      fs.appendChild(fb);box.appendChild(fs);
+    });
+  }
+  build();
+  document.getElementById('qreset').onclick=build;
+})();
+</script>
+</body>
+</html>
